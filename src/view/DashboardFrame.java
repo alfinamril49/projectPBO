@@ -11,7 +11,7 @@ import java.awt.CardLayout;
 
 import java.awt.*;
 import java.util.List;
-
+import java.util.ArrayList;
 import dao.BarangDAO;
 import dao.KategoriDAO;
 
@@ -35,6 +35,8 @@ public class DashboardFrame extends javax.swing.JFrame {
     private final Color WARNA_AKTIF =
             new Color(96, 165, 250);
     
+    private List<Barang> daftarBarangKeluar = new ArrayList<>();
+    
     
 
     public DashboardFrame(Pengguna pengguna) {
@@ -42,15 +44,13 @@ public class DashboardFrame extends javax.swing.JFrame {
 
     this.pengguna = pengguna;
 
-    // Mengatur CardLayout
     cardLayout = new CardLayout();
     PanelKonten.setLayout(cardLayout);
 
-    // Memasukkan panel ke dalam CardLayout
     PanelKonten.add(panelDataBarang, "DATA_BARANG");
     PanelKonten.add(panelBarangMasuk, "BARANG_MASUK");
+    PanelKonten.add(panelBarangKeluar, "BARANG_KELUAR");
 
-    // Menampilkan halaman awal
     cardLayout.show(PanelKonten, "DATA_BARANG");
 
     setTitle("Dashboard - Aplikasi Manajemen Stok");
@@ -59,6 +59,7 @@ public class DashboardFrame extends javax.swing.JFrame {
 
     tampilkanKategori();
     aturTabel();
+    tampilkanDaftarBarangKeluar();
     aturHakAkses();
 }
 
@@ -73,6 +74,7 @@ public class DashboardFrame extends javax.swing.JFrame {
         "Stok",
         "Harga"
 }
+                
         ) {
         @Override
         public Class<?> getColumnClass(int columnIndex) {
@@ -144,6 +146,46 @@ private void tampilkanKategori() {
     }
 
     cbKategori.setModel(model);
+}
+
+
+    private void tampilkanDaftarBarangKeluar() {
+
+    daftarBarangKeluar.clear();
+
+    DefaultComboBoxModel<String> model =
+            new DefaultComboBoxModel<>();
+
+    model.addElement("-- Pilih Barang --");
+
+    BarangDAO dao = new BarangDAO();
+
+    daftarBarangKeluar = dao.getAll();
+
+    for (Barang barang : daftarBarangKeluar) {
+        model.addElement(
+                barang.getKodeBarang() + " - "
+                + barang.getNamaBarang()
+        );
+    }
+
+    cbBarangKeluar.setModel(model);
+}
+    
+    private void tampilkanStokKeluar() {
+
+    int index = cbBarangKeluar.getSelectedIndex();
+
+    if (index <= 0) {
+        txtStokTersedia.setText("");
+        return;
+    }
+
+    Barang barang = daftarBarangKeluar.get(index - 1);
+
+    txtStokTersedia.setText(
+            String.valueOf(barang.getStok())
+    );
 }
 
 
@@ -318,6 +360,21 @@ private void tampilkanKategori() {
         btnHapus = new javax.swing.JButton();
         btnBatal = new javax.swing.JButton();
         panelBarangMasuk = new javax.swing.JPanel();
+        panelBarangKeluar = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        cbBarangKeluar = new javax.swing.JComboBox<>();
+        jLabel4 = new javax.swing.JLabel();
+        txtStokTersedia = new javax.swing.JTextField();
+        jLabel5 = new javax.swing.JLabel();
+        txtJmlKeluar = new javax.swing.JTextField();
+        jLabel6 = new javax.swing.JLabel();
+        txtTglKeluar = new javax.swing.JTextField();
+        jLabel13 = new javax.swing.JLabel();
+        txtKeterangan = new javax.swing.JTextField();
+        btnSimpanBrngK = new javax.swing.JButton();
+        btnBatalK = new javax.swing.JButton();
+        jLabel14 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -345,11 +402,6 @@ private void tampilkanKategori() {
         });
 
         btnBarangMasuk.setText("Barang masuk");
-        btnBarangMasuk.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnBarangMasukActionPerformed(evt);
-            }
-        });
 
         btnRiwayat.setText("Riwayat");
         btnRiwayat.addActionListener(new java.awt.event.ActionListener() {
@@ -447,7 +499,7 @@ private void tampilkanKategori() {
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 552, Short.MAX_VALUE)
+                .addComponent(jScrollPane3)
                 .addContainerGap())
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -461,7 +513,7 @@ private void tampilkanKategori() {
                 .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 331, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(26, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         jLabel7.setText("Stok");
@@ -636,15 +688,118 @@ private void tampilkanKategori() {
             .addGap(0, 466, Short.MAX_VALUE)
         );
 
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel2.setText("Barang Keluar");
+
+        jLabel3.setText("Pilih Barang");
+
+        cbBarangKeluar.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cbBarangKeluar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cbBarangKeluarActionPerformed(evt);
+            }
+        });
+
+        jLabel4.setText("Stok Tersedia");
+
+        jLabel5.setText("Jumlah Keluar");
+
+        jLabel6.setText("Tanggal Keluar");
+
+        jLabel13.setText("Keterangan");
+
+        btnSimpanBrngK.setText("Simpan");
+
+        btnBatalK.setText("Batal");
+
+        jLabel14.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel14.setText("Form Barang Keluar");
+
+        javax.swing.GroupLayout panelBarangKeluarLayout = new javax.swing.GroupLayout(panelBarangKeluar);
+        panelBarangKeluar.setLayout(panelBarangKeluarLayout);
+        panelBarangKeluarLayout.setHorizontalGroup(
+            panelBarangKeluarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelBarangKeluarLayout.createSequentialGroup()
+                .addGap(32, 32, 32)
+                .addGroup(panelBarangKeluarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(panelBarangKeluarLayout.createSequentialGroup()
+                        .addGroup(panelBarangKeluarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(txtKeterangan, javax.swing.GroupLayout.PREFERRED_SIZE, 184, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(panelBarangKeluarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(jLabel3)
+                                .addComponent(jLabel14)
+                                .addComponent(cbBarangKeluar, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel4)
+                                .addComponent(jLabel5)
+                                .addGroup(panelBarangKeluarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(txtStokTersedia, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGroup(panelBarangKeluarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(jLabel13)
+                                        .addGroup(panelBarangKeluarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                            .addComponent(jLabel6)
+                                            .addComponent(txtJmlKeluar)
+                                            .addComponent(txtTglKeluar, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE))))))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 95, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelBarangKeluarLayout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 79, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(panelBarangKeluarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelBarangKeluarLayout.createSequentialGroup()
+                                .addComponent(btnSimpanBrngK)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnBatalK))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelBarangKeluarLayout.createSequentialGroup()
+                                .addComponent(jLabel2)
+                                .addGap(80, 80, 80)))))
+                .addContainerGap(38, Short.MAX_VALUE))
+        );
+        panelBarangKeluarLayout.setVerticalGroup(
+            panelBarangKeluarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelBarangKeluarLayout.createSequentialGroup()
+                .addGap(27, 27, 27)
+                .addComponent(jLabel2)
+                .addGap(18, 18, 18)
+                .addComponent(jLabel14)
+                .addGap(18, 18, 18)
+                .addComponent(jLabel3)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(cbBarangKeluar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel4)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtStokTersedia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel5)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtJmlKeluar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel6)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtTglKeluar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel13)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtKeterangan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 26, Short.MAX_VALUE)
+                .addGroup(panelBarangKeluarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnSimpanBrngK)
+                    .addComponent(btnBatalK))
+                .addGap(22, 22, 22))
+        );
+
         javax.swing.GroupLayout PanelKontenLayout = new javax.swing.GroupLayout(PanelKonten);
         PanelKonten.setLayout(PanelKontenLayout);
         PanelKontenLayout.setHorizontalGroup(
             PanelKontenLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 792, Short.MAX_VALUE)
+            .addGap(0, 798, Short.MAX_VALUE)
             .addGroup(PanelKontenLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addComponent(panelDataBarang, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(PanelKontenLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addComponent(panelBarangMasuk, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(PanelKontenLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(PanelKontenLayout.createSequentialGroup()
+                    .addGap(0, 0, Short.MAX_VALUE)
+                    .addComponent(panelBarangKeluar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(0, 0, Short.MAX_VALUE)))
         );
         PanelKontenLayout.setVerticalGroup(
             PanelKontenLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -653,6 +808,11 @@ private void tampilkanKategori() {
                 .addComponent(panelDataBarang, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(PanelKontenLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addComponent(panelBarangMasuk, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(PanelKontenLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(PanelKontenLayout.createSequentialGroup()
+                    .addGap(0, 0, Short.MAX_VALUE)
+                    .addComponent(panelBarangKeluar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(0, 0, Short.MAX_VALUE)))
         );
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -696,7 +856,8 @@ private void tampilkanKategori() {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnBarangKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBarangKeluarActionPerformed
-        // TODO add your handling code here:
+        tampilkanHalaman("BARANG_KELUAR");
+        setMenuAktif(btnBarangKeluar);
     }//GEN-LAST:event_btnBarangKeluarActionPerformed
 
     private void btnRiwayatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRiwayatActionPerformed
@@ -943,10 +1104,9 @@ private void tampilkanKategori() {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnKategoriActionPerformed
 
-    private void btnBarangMasukActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBarangMasukActionPerformed
-        tampilkanHalaman("BARANG_MASUK");
-        setMenuAktif(btnBarangMasuk);
-    }//GEN-LAST:event_btnBarangMasukActionPerformed
+    private void cbBarangKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbBarangKeluarActionPerformed
+        tampilkanStokKeluar();
+    }//GEN-LAST:event_cbBarangKeluarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -980,6 +1140,7 @@ private void tampilkanKategori() {
     private javax.swing.JButton btnBarangKeluar;
     private javax.swing.JButton btnBarangMasuk;
     private javax.swing.JButton btnBatal;
+    private javax.swing.JButton btnBatalK;
     private javax.swing.JButton btnDataBarang;
     private javax.swing.JButton btnEdit;
     private javax.swing.JButton btnHapus;
@@ -987,12 +1148,21 @@ private void tampilkanKategori() {
     private javax.swing.JButton btnLaporan;
     private javax.swing.JButton btnRiwayat;
     private javax.swing.JButton btnSimpan;
+    private javax.swing.JButton btnSimpanBrngK;
     private javax.swing.JButton btnTambah;
+    private javax.swing.JComboBox<String> cbBarangKeluar;
     private javax.swing.JComboBox<Kategori> cbKategori;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel14;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
@@ -1001,12 +1171,17 @@ private void tampilkanKategori() {
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JPanel panelBarangKeluar;
     private javax.swing.JPanel panelBarangMasuk;
     private javax.swing.JPanel panelDataBarang;
     private javax.swing.JTable tblBarang;
     private javax.swing.JTextField txtHarga;
+    private javax.swing.JTextField txtJmlKeluar;
+    private javax.swing.JTextField txtKeterangan;
     private javax.swing.JTextField txtKodeBarang;
     private javax.swing.JTextField txtNamaBarang;
     private javax.swing.JTextField txtStok;
+    private javax.swing.JTextField txtStokTersedia;
+    private javax.swing.JTextField txtTglKeluar;
     // End of variables declaration//GEN-END:variables
 }
