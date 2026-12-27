@@ -26,6 +26,7 @@ public class DashboardFrame extends javax.swing.JFrame {
 
     private Pengguna pengguna;
     private DefaultTableModel modelTabel;
+    private CardLayout cardLayout;
     private int idBarangDipilih = 0;
 
     private final Color WARNA_SIDEBAR =
@@ -34,14 +35,16 @@ public class DashboardFrame extends javax.swing.JFrame {
     private final Color WARNA_AKTIF =
             new Color(96, 165, 250);
     
-    private CardLayout cardLayout;
+    
 
     public DashboardFrame(Pengguna pengguna) {
 
         initComponents();
         
         cardLayout = new CardLayout();
-        jPanel2.setLayout(cardLayout);
+        PanelKonten.setLayout(cardLayout);
+
+        cardLayout.show(PanelKonten, "DATA_BARANG");
 
         this.pengguna = pengguna;
 
@@ -313,8 +316,18 @@ private void tampilkanKategori() {
         jPanel1.setBackground(new java.awt.Color(204, 204, 204));
 
         btnDataBarang.setText("Data Barang");
+        btnDataBarang.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDataBarangActionPerformed(evt);
+            }
+        });
 
         btnKategori.setText("Kategori");
+        btnKategori.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnKategoriActionPerformed(evt);
+            }
+        });
 
         btnBarangKeluar.setText("Barang keluar");
         btnBarangKeluar.addActionListener(new java.awt.event.ActionListener() {
@@ -642,7 +655,7 @@ private void tampilkanKategori() {
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addComponent(PanelKonten, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 83, Short.MAX_VALUE))
+                .addGap(0, 62, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -907,6 +920,14 @@ private void tampilkanKategori() {
         }
     }
     }//GEN-LAST:event_tblBarangMouseClicked
+
+    private void btnDataBarangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDataBarangActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnDataBarangActionPerformed
+
+    private void btnKategoriActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKategoriActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnKategoriActionPerformed
 
     /**
      * @param args the command line arguments

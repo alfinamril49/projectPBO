@@ -98,11 +98,17 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Data Barang"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnDataBarangActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnKategori">
           <Properties>
             <Property name="text" type="java.lang.String" value="Kategori"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnKategoriActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnBarangKeluar">
           <Properties>
@@ -156,7 +162,7 @@
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" alignment="0" attributes="0">
                   <Component id="PanelKonten" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace min="0" pref="83" max="32767" attributes="0"/>
+                  <EmptySpace min="0" pref="62" max="32767" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
