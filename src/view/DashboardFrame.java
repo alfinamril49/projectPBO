@@ -38,23 +38,28 @@ public class DashboardFrame extends javax.swing.JFrame {
     
 
     public DashboardFrame(Pengguna pengguna) {
+    initComponents();
 
-        initComponents();
-        
-        cardLayout = new CardLayout();
-        PanelKonten.setLayout(cardLayout);
+    this.pengguna = pengguna;
 
-        cardLayout.show(PanelKonten, "DATA_BARANG");
+    // Mengatur CardLayout
+    cardLayout = new CardLayout();
+    PanelKonten.setLayout(cardLayout);
 
-        this.pengguna = pengguna;
+    // Memasukkan panel ke dalam CardLayout
+    PanelKonten.add(panelDataBarang, "DATA_BARANG");
+    PanelKonten.add(panelBarangMasuk, "BARANG_MASUK");
 
-        setTitle("Dashboard - Aplikasi Manajemen Stok");
-        setLocationRelativeTo(null);
-        setResizable(false);
+    // Menampilkan halaman awal
+    cardLayout.show(PanelKonten, "DATA_BARANG");
 
-        tampilkanKategori();
-        aturTabel();
-        aturHakAkses();
+    setTitle("Dashboard - Aplikasi Manajemen Stok");
+    setLocationRelativeTo(null);
+    setResizable(false);
+
+    tampilkanKategori();
+    aturTabel();
+    aturHakAkses();
 }
 
     private void aturTabel() {
@@ -117,6 +122,9 @@ private void tampilkanDataBarang() {
     }
 }
 
+private void tampilkanHalaman(String namaHalaman) {
+    cardLayout.show(PanelKonten, namaHalaman);
+}
 
 private void tampilkanKategori() {
     DefaultComboBoxModel<Kategori> model =
@@ -337,6 +345,11 @@ private void tampilkanKategori() {
         });
 
         btnBarangMasuk.setText("Barang masuk");
+        btnBarangMasuk.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBarangMasukActionPerformed(evt);
+            }
+        });
 
         btnRiwayat.setText("Riwayat");
         btnRiwayat.addActionListener(new java.awt.event.ActionListener() {
@@ -922,12 +935,18 @@ private void tampilkanKategori() {
     }//GEN-LAST:event_tblBarangMouseClicked
 
     private void btnDataBarangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDataBarangActionPerformed
-        // TODO add your handling code here:
+        tampilkanHalaman("DATA_BARANG");
+        setMenuAktif(btnDataBarang);
     }//GEN-LAST:event_btnDataBarangActionPerformed
 
     private void btnKategoriActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKategoriActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnKategoriActionPerformed
+
+    private void btnBarangMasukActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBarangMasukActionPerformed
+        tampilkanHalaman("BARANG_MASUK");
+        setMenuAktif(btnBarangMasuk);
+    }//GEN-LAST:event_btnBarangMasukActionPerformed
 
     /**
      * @param args the command line arguments
