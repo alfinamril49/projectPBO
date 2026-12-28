@@ -10,6 +10,12 @@ import java.sql.SQLException;
 public class BarangMasukDAO {
 
     public boolean insert(BarangMasuk barangMasuk) {
+        
+         if (barangMasuk.getJumlah() <= 0) {
+            System.out.println("Jumlah barang masuk harus lebih dari 0!");
+            return false;
+        }
+         
         String sqlMasuk = "INSERT INTO barang_masuk "
                 + "(id_barang, jumlah, keterangan) VALUES (?, ?, ?)";
 
