@@ -849,12 +849,12 @@ private void tampilkanKategori() {
                     .addComponent(btnSimpanM)
                     .addComponent(btnBatalM)
                     .addComponent(btnResetM))
-                .addContainerGap(121, Short.MAX_VALUE))
+                .addContainerGap(49, Short.MAX_VALUE))
             .addGroup(panelBarangMasukLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(panelBarangMasukLayout.createSequentialGroup()
-                    .addGap(0, 275, Short.MAX_VALUE)
+                    .addGap(0, 239, Short.MAX_VALUE)
                     .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGap(0, 275, Short.MAX_VALUE)))
+                    .addGap(0, 239, Short.MAX_VALUE)))
         );
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N

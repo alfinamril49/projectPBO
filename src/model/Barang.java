@@ -105,4 +105,9 @@ public class Barang {
     public boolean isStokMenipis() {
         return stok <= stokMinimum;
     }
+    
+    @Override
+    public String toString() {
+        return namaBarang;
+    }
 }
