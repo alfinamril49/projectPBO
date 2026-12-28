@@ -1,21 +1,35 @@
 
 package model;
 
-import java.util.Date;
+import java.time.LocalDate;
 
 public class BarangMasuk {
-    private int idBarangMasuk;
+
+    private int idMasuk;
     private int idBarang;
+    private LocalDate tanggalMasuk;
     private int jumlah;
-    private Date tanggal;
     private String keterangan;
 
-    public int getIdBarangMasuk() {
-        return idBarangMasuk;
+    public BarangMasuk() {
     }
 
-    public void setIdBarangMasuk(int idBarangMasuk) {
-        this.idBarangMasuk = idBarangMasuk;
+    public BarangMasuk(int idMasuk, int idBarang,
+                       LocalDate tanggalMasuk,
+                       int jumlah, String keterangan) {
+        this.idMasuk = idMasuk;
+        this.idBarang = idBarang;
+        this.tanggalMasuk = tanggalMasuk;
+        this.jumlah = jumlah;
+        this.keterangan = keterangan;
+    }
+
+    public int getIdMasuk() {
+        return idMasuk;
+    }
+
+    public void setIdMasuk(int idMasuk) {
+        this.idMasuk = idMasuk;
     }
 
     public int getIdBarang() {
@@ -26,20 +40,20 @@ public class BarangMasuk {
         this.idBarang = idBarang;
     }
 
+    public LocalDate getTanggalMasuk() {
+        return tanggalMasuk;
+    }
+
+    public void setTanggalMasuk(LocalDate tanggalMasuk) {
+        this.tanggalMasuk = tanggalMasuk;
+    }
+
     public int getJumlah() {
         return jumlah;
     }
 
     public void setJumlah(int jumlah) {
         this.jumlah = jumlah;
-    }
-
-    public Date getTanggal() {
-        return tanggal;
-    }
-
-    public void setTanggal(Date tanggal) {
-        this.tanggal = tanggal;
     }
 
     public String getKeterangan() {
