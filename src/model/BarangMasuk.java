@@ -10,6 +10,7 @@ public class BarangMasuk {
     private LocalDate tanggalMasuk;
     private int jumlah;
     private String keterangan;
+    private String namaBarang;
 
     public BarangMasuk() {
     }
@@ -30,6 +31,14 @@ public class BarangMasuk {
 
     public void setIdMasuk(int idMasuk) {
         this.idMasuk = idMasuk;
+    }
+    
+    public String getNamaBarang() {
+    return namaBarang;
+    }
+
+    public void setNamaBarang(String namaBarang) {
+    this.namaBarang = namaBarang;
     }
 
     public int getIdBarang() {
