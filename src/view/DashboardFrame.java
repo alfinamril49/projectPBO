@@ -11,9 +11,7 @@ import javax.swing.DefaultComboBoxModel;
 import java.awt.CardLayout;
 
 import java.awt.*;
-import java.util.List;
 import java.util.ArrayList;
-import java.time.LocalDate;
 import dao.BarangDAO;
 import dao.KategoriDAO;
 import dao.BarangMasukDAO;
@@ -23,10 +21,16 @@ import model.Barang;
 import model.Kategori;
 import model.BarangMasuk;
 
+import dao.BarangKeluarDAO;
+import model.BarangKeluar;
+import java.time.LocalDate;
+import java.util.List;
+
+
 
 
 public class DashboardFrame extends javax.swing.JFrame {
-
+private final BarangKeluarDAO barangKeluarDAO = new BarangKeluarDAO();
     private static final java.util.logging.Logger logger =
             java.util.logging.Logger.getLogger(DashboardFrame.class.getName());
 
@@ -490,6 +494,13 @@ private void tampilkanHasilFilterTanggal() {
 
 }
 
+    private void kosongkanFormBarangKeluar() {
+        cbBarangKeluar.setSelectedIndex(0);
+        txtStokTersedia.setText("");
+        txtJmlKeluar.setText("");
+        txtTglKeluar.setText(LocalDate.now().toString());
+        txtKeterangan.setText("");
+    }
     
     /**
      * This method is called from within the constructor to initialize the form.
@@ -1154,8 +1165,18 @@ private void tampilkanHasilFilterTanggal() {
         jLabel13.setText("Keterangan");
 
         btnSimpanBrngK.setText("Simpan");
+        btnSimpanBrngK.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSimpanBrngKActionPerformed(evt);
+            }
+        });
 
         btnBatalK.setText("Batal");
+        btnBatalK.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBatalKActionPerformed(evt);
+            }
+        });
 
         jLabel14.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jLabel14.setText("Form Barang Keluar");
@@ -1876,6 +1897,79 @@ if (baris != -1) {
     }
 }
     }//GEN-LAST:event_tblBarangMasukMouseClicked
+
+    private void btnSimpanBrngKActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimpanBrngKActionPerformed
+int index = cbBarangKeluar.getSelectedIndex();
+
+        if (index <= 0 || daftarBarangKeluar == null || index - 1 >= daftarBarangKeluar.size()) {
+            JOptionPane.showMessageDialog(this,
+                    "Pilih barang terlebih dahulu!");
+            return;
+        }
+
+        String jumlahText = txtJmlKeluar.getText().trim();
+        String tanggalText = txtTglKeluar.getText().trim();
+        String keterangan = txtKeterangan.getText().trim();
+
+        if (jumlahText.isEmpty() || tanggalText.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "Jumlah keluar dan tanggal wajib diisi!");
+            return;
+        }
+
+        try {
+            int jumlahKeluar = Integer.parseInt(jumlahText);
+            if (jumlahKeluar <= 0) {
+                JOptionPane.showMessageDialog(this,
+                        "Jumlah keluar harus lebih dari 0!");
+                return;
+            }
+
+            LocalDate tanggalKeluar = LocalDate.parse(tanggalText);
+            if (tanggalKeluar.isAfter(LocalDate.now())) {
+                JOptionPane.showMessageDialog(this,
+                        "Tanggal tidak boleh melebihi hari ini!");
+                return;
+            }
+
+            Barang barang = daftarBarangKeluar.get(index - 1);
+            if (jumlahKeluar > barang.getStok()) {
+                JOptionPane.showMessageDialog(this,
+                        "Stok tidak mencukupi! Stok tersedia: " + barang.getStok());
+                return;
+            }
+
+            BarangKeluar bk = new BarangKeluar();
+            bk.setIdBarang(barang.getIdBarang());
+            bk.setTanggalKeluar(tanggalKeluar);
+            bk.setJumlah(jumlahKeluar);
+            bk.setKeterangan(keterangan);
+
+            if (barangKeluarDAO.insert(bk)) {
+                JOptionPane.showMessageDialog(this,
+                        "Data barang keluar berhasil disimpan!");
+
+                kosongkanFormBarangKeluar();
+                tampilkanDaftarBarangKeluar();
+                tampilkanDataBarang();
+                tampilkanBarangMasuk();
+            } else {
+                JOptionPane.showMessageDialog(this,
+                        "Data barang keluar gagal disimpan! Periksa stok dan database.");
+            }
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this,
+                    "Jumlah keluar harus berupa angka!");
+        } catch (java.time.format.DateTimeParseException e) {
+            JOptionPane.showMessageDialog(this,
+                    "Format tanggal harus yyyy-MM-dd. Contoh: 2026-12-29");
+        }        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSimpanBrngKActionPerformed
+
+    private void btnBatalKActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBatalKActionPerformed
+kosongkanFormBarangKeluar();        // TODO add your handling code here:
+    }//GEN-LAST:event_btnBatalKActionPerformed
 
     /**
      * @param args the command line arguments
