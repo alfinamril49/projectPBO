@@ -25,7 +25,7 @@ public class BarangMasukDAO {
         }
          
         String sqlMasuk = "INSERT INTO barang_masuk "
-                + "(id_barang, tanggal, jumlah, keterangan) VALUES (?, ?, ?, ?)";
+                + "(id_barang, tanggal_masuk, jumlah, keterangan) VALUES (?, ?, ?, ?)";
 
         String sqlStok = "UPDATE barang "
                 + "SET stok = stok + ? WHERE id_barang = ?";
@@ -80,7 +80,7 @@ public class BarangMasukDAO {
     String sql = "SELECT bm.*, b.nama_barang "
             + "FROM barang_masuk bm "
             + "JOIN barang b ON bm.id_barang = b.id_barang "
-            + "ORDER BY bm.id_barang_masuk DESC";
+            + "ORDER BY bm.id_masuk DESC";
 
     try (Connection conn = koneksi.getConnection();
          PreparedStatement ps = conn.prepareStatement(sql);
@@ -89,13 +89,13 @@ public class BarangMasukDAO {
         while (rs.next()) {
             BarangMasuk barang = new BarangMasuk();
 
-            barang.setIdMasuk(rs.getInt("id_barang_masuk"));
+            barang.setIdMasuk(rs.getInt("id_masuk"));
             barang.setIdBarang(rs.getInt("id_barang"));
             barang.setJumlah(rs.getInt("jumlah"));
 
-            if (rs.getDate("tanggal") != null) {
+            if (rs.getDate("tanggal_masuk") != null) {
                 barang.setTanggalMasuk(
-                    rs.getDate("tanggal").toLocalDate()
+                    rs.getDate("tanggal_masuk").toLocalDate()
                 );
             }
 
@@ -120,7 +120,7 @@ public class BarangMasukDAO {
             + "FROM barang_masuk bm "
             + "JOIN barang b ON bm.id_barang = b.id_barang "
             + "WHERE b.nama_barang LIKE ? "
-            + "ORDER BY bm.id_barang_masuk DESC";
+            + "ORDER BY bm.id_masuk DESC";
 
     try (Connection conn = koneksi.getConnection();
          PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -131,13 +131,13 @@ public class BarangMasukDAO {
             while (rs.next()) {
                 BarangMasuk barang = new BarangMasuk();
 
-                barang.setIdMasuk(rs.getInt("id_barang_masuk"));
+                barang.setIdMasuk(rs.getInt("id_masuk"));
                 barang.setIdBarang(rs.getInt("id_barang"));
                 barang.setJumlah(rs.getInt("jumlah"));
 
-                if (rs.getDate("tanggal") != null) {
+                if (rs.getDate("tanggal_masuk") != null) {
                     barang.setTanggalMasuk(
-                            rs.getDate("tanggal").toLocalDate()
+                            rs.getDate("tanggal_masuk").toLocalDate()
                     );
                 }
 
@@ -163,8 +163,8 @@ public class BarangMasukDAO {
     String sql = "SELECT bm.*, b.nama_barang "
             + "FROM barang_masuk bm "
             + "JOIN barang b ON bm.id_barang = b.id_barang "
-            + "WHERE bm.tanggal BETWEEN ? AND ? "
-            + "ORDER BY bm.id_barang_masuk DESC";
+            + "WHERE bm.tanggal_masuk BETWEEN ? AND ? "
+            + "ORDER BY bm.id_masuk DESC";
 
     try (Connection conn = koneksi.getConnection();
          PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -176,13 +176,13 @@ public class BarangMasukDAO {
             while (rs.next()) {
                 BarangMasuk barang = new BarangMasuk();
 
-                barang.setIdMasuk(rs.getInt("id_barang_masuk"));
+                barang.setIdMasuk(rs.getInt("id_masuk"));
                 barang.setIdBarang(rs.getInt("id_barang"));
                 barang.setJumlah(rs.getInt("jumlah"));
 
-                if (rs.getDate("tanggal") != null) {
+                if (rs.getDate("tanggal_masuk") != null) {
                     barang.setTanggalMasuk(
-                            rs.getDate("tanggal").toLocalDate()
+                            rs.getDate("tanggal_masuk").toLocalDate()
                     );
                 }
 
@@ -204,14 +204,14 @@ public class BarangMasukDAO {
     public boolean delete(int idMasuk) {
 
     String sqlAmbil = "SELECT id_barang, jumlah "
-            + "FROM barang_masuk WHERE id_barang_masuk = ?";
+            + "FROM barang_masuk WHERE id_masuk = ?";
 
     String sqlStok = "UPDATE barang "
             + "SET stok = stok - ? "
             + "WHERE id_barang = ? AND stok >= ?";
 
     String sqlHapus = "DELETE FROM barang_masuk "
-            + "WHERE id_barang_masuk = ?";
+            + "WHERE id_masuk = ?";
 
     try (Connection conn = koneksi.getConnection()) {
 
@@ -285,7 +285,7 @@ public class BarangMasukDAO {
     String sql = "SELECT bm.*, b.nama_barang "
             + "FROM barang_masuk bm "
             + "JOIN barang b ON bm.id_barang = b.id_barang "
-            + "WHERE bm.id_barang_masuk = ?";
+            + "WHERE bm.id_masuk = ?";
 
     try (Connection conn = koneksi.getConnection();
          PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -296,14 +296,14 @@ public class BarangMasukDAO {
             if (rs.next()) {
                 BarangMasuk barang = new BarangMasuk();
 
-                barang.setIdMasuk(rs.getInt("id_barang_masuk"));
+                barang.setIdMasuk(rs.getInt("id_masuk"));
                 barang.setIdBarang(rs.getInt("id_barang"));
                 barang.setJumlah(rs.getInt("jumlah"));
                 barang.setNamaBarang(rs.getString("nama_barang"));
 
-                if (rs.getDate("tanggal") != null) {
+                if (rs.getDate("tanggal_masuk") != null) {
                     barang.setTanggalMasuk(
-                            rs.getDate("tanggal").toLocalDate()
+                            rs.getDate("tanggal_masuk").toLocalDate()
                     );
                 }
 
@@ -328,7 +328,7 @@ public class BarangMasukDAO {
     }
 
     String sqlAmbil = "SELECT id_barang, jumlah "
-            + "FROM barang_masuk WHERE id_barang_masuk = ?";
+            + "FROM barang_masuk WHERE id_masuk = ?";
 
     String sqlKurangi = "UPDATE barang "
             + "SET stok = stok - ? "
@@ -338,8 +338,8 @@ public class BarangMasukDAO {
             + "SET stok = stok + ? WHERE id_barang = ?";
 
     String sqlUpdate = "UPDATE barang_masuk SET "
-            + "id_barang = ?, jumlah = ?, tanggal = ?, "
-            + "keterangan = ? WHERE id_barang_masuk = ?";
+            + "id_barang = ?, jumlah = ?, tanggal_masuk = ?, "
+            + "keterangan = ? WHERE id_masuk = ?";
 
     try (Connection conn = koneksi.getConnection()) {
 

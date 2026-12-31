@@ -17,7 +17,7 @@ public class KategoriDAO {
 
         List<Kategori> daftarKategori = new ArrayList<>();
 
-        String sql = "SELECT id_kategori, nama_kategori " +
+        String sql = "SELECT id_kategori, nama_kategori, keterangan " +
                      "FROM kategori ORDER BY nama_kategori";
 
         try (Connection conn = koneksi.getConnection()) {
@@ -41,6 +41,10 @@ public class KategoriDAO {
                         rs.getString("nama_kategori")
                     );
 
+                    kategori.setKeterangan(
+                        rs.getString("keterangan")
+                    );
+                    
                     daftarKategori.add(kategori);
                 }
             }
@@ -56,7 +60,8 @@ public class KategoriDAO {
     
     public boolean insert(Kategori kategori) {
 
-    String sql = "INSERT INTO kategori (nama_kategori) VALUES (?)";
+    String sql = "INSERT INTO kategori (nama_kategori, keterangan) VALUES (?, ?)";
+
 
     try (Connection conn = koneksi.getConnection();
          PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -66,7 +71,8 @@ public class KategoriDAO {
         }
 
         ps.setString(1, kategori.getNamaKategori());
-
+        ps.setString(2, kategori.getKeterangan());
+        
         return ps.executeUpdate() > 0;
 
     } catch (SQLException e) {
@@ -76,25 +82,31 @@ public class KategoriDAO {
     }
 }
     
-    public boolean update(Kategori kategori) {
+        public boolean update(Kategori kategori) {
 
-    String sql = "UPDATE kategori SET nama_kategori = ? "
-            + "WHERE id_kategori = ?";
+        String sql = "UPDATE kategori SET nama_kategori = ?, keterangan = ? "
+                + "WHERE id_kategori = ?";
 
-    try (Connection conn = koneksi.getConnection();
-         PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = koneksi.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
 
-        ps.setString(1, kategori.getNamaKategori());
-        ps.setInt(2, kategori.getIdKategori());
+            if (conn == null) {
+                return false;
+            }
 
-        return ps.executeUpdate() > 0;
+            ps.setString(1, kategori.getNamaKategori());
+            ps.setString(2, kategori.getKeterangan());
+            ps.setInt(3, kategori.getIdKategori());
 
-    } catch (SQLException e) {
-        System.out.println("Gagal mengedit kategori: "
-                + e.getMessage());
-        return false;
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            System.out.println("Gagal mengedit kategori: "
+                    + e.getMessage());
+            return false;
+        }
     }
-}
+
     
     public boolean delete(int idKategori) {
 
@@ -118,15 +130,21 @@ public class KategoriDAO {
 
     List<Kategori> daftar = new ArrayList<>();
 
-    String sql = "SELECT id_kategori, nama_kategori "
+    String sql = "SELECT id_kategori, nama_kategori, keterangan "
             + "FROM kategori "
-            + "WHERE nama_kategori LIKE ? "
+            + "WHERE nama_kategori LIKE ? OR keterangan LIKE ? "
             + "ORDER BY nama_kategori";
 
     try (Connection conn = koneksi.getConnection();
          PreparedStatement ps = conn.prepareStatement(sql)) {
 
-        ps.setString(1, "%" + keyword + "%");
+        if (conn == null) {
+                return daftar;
+            }
+        
+        String pola = "%" + keyword + "%";
+            ps.setString(1, pola);
+            ps.setString(2, pola);
 
         try (ResultSet rs = ps.executeQuery()) {
 
@@ -139,7 +157,10 @@ public class KategoriDAO {
 
                 kategori.setNamaKategori(
                         rs.getString("nama_kategori"));
-
+                
+                kategori.setKeterangan(
+                            rs.getString("keterangan"));
+                
                 daftar.add(kategori);
             }
         }
@@ -161,6 +182,10 @@ public class KategoriDAO {
     try (Connection conn = koneksi.getConnection();
          PreparedStatement ps = conn.prepareStatement(sql)) {
 
+        if (conn == null) {
+                return false;
+            }
+        
         ps.setString(1, nama);
         ps.setInt(2, idDikecualikan);
 
